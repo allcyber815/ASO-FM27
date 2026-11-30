@@ -15,9 +15,13 @@ Windows x64 is required. The initial release was tested in the Steam version of 
 
 ## Configuration
 
-Fresh installations use conservative defaults, including skipping the supported startup videos. To enable the broader optimized startup path, close FM and edit the corresponding entries in the generated configuration file:
+All validated startup optimizations are enabled by default. No manual configuration is required on a fresh installation.
 
 ```ini
+[Intro]
+SkipStartupVideos = true
+SkipPhotosensitivityWarning = false
+
 [Optimization]
 BundleCrcMode = Fast
 Mode = Fast
@@ -25,13 +29,10 @@ NativeBundleCache = 128MiB
 
 [Trials]
 EarlyMenuMode = PipelineControl
-CriticalPathProbe = true
-TreeNonblocking = false
-VisualDemandProbe = true
 TreeSplit = true
 ```
 
-These settings were exercised together on the reference Steam installation. Keep the remaining generated settings intact. Some depend on native compatibility checks and will not activate on an unsupported build. The photosensitivity warning is retained by default; the reference timing run had an explicit opt-in to skip it, so its timing is not a promise for new installations.
+The photosensitivity warning remains enabled by default; skipping it is a separate opt-in. Essential split-loading controls activate automatically, and optional profiling, timing measurements, diagnostic tracing, graph dumps, hashes and statistics are not performed by the public build. Native compatibility, integrity, readiness and recovery checks remain enabled. Incompatible optimizations retain the original game route where their admission checks fail.
 
 ## Automatic updates
 
@@ -44,11 +45,11 @@ In `BepInEx/config/fm27.aso.cfg`, under `[ModSettings]`:
 - `UpdateMode = Off`: no update requests.
 - `RollbackNextLaunch = true`: request restoration of the verified compatible previous ASO version and disable automatic updates. A predecessor is available only after an update has preserved one.
 
-Update status is recorded in `BepInEx/ASOUpdates/status.txt` and `check-status.txt`. No in-game update settings UI is included in v0.2.0.
+Update status is recorded in `BepInEx/ASOUpdates/status.txt` and `check-status.txt`. No in-game update settings UI is included in v0.2.1.
 
 ## 한국어 안내
 
-ASO는 FM27 실행부터 메인 메뉴 진입 및 초기화 완료까지의 과정을 최적화하는 모드입니다. 게임을 종료한 뒤 호환되는 BepInEx 6 IL2CPP를 설치하고, 릴리스 ZIP을 실제 게임 설치 폴더에 압축 해제하세요. 최초 실행 후 생성되는 `BepInEx/config/fm27.aso.cfg`에서 위 설정을 적용하면 추가 시작 최적화 기능을 사용할 수 있습니다. 광과민성 경고는 기본적으로 유지됩니다.
+ASO는 FM27 실행부터 메인 메뉴 진입 및 초기화 완료까지의 과정을 최적화하는 모드입니다. 게임을 종료한 뒤 호환되는 BepInEx 6 IL2CPP를 설치하고, 릴리스 ZIP을 실제 게임 설치 폴더에 압축 해제하세요. 모든 검증된 시작 최적화 기능은 기본 활성화되며, 신규 설치 시 별도 설정이 필요하지 않습니다. 비필수 프로파일링 및 진단·측정은 실행하지 않고 필수 호환성 검증과 복구 기능만 유지합니다. 광과민성 경고는 기본적으로 유지됩니다.
 
 자동 업데이트는 시작을 지연시키지 않도록 실행 20초 후 백그라운드에서 확인하며, 다운로드한 서명된 업데이트는 이후 실행 시 검증을 거쳐 설치됩니다. 자동 설치(Automatic), 확인만(Notify), 비활성화(Off) 및 이전 버전 복원 설정을 지원합니다.
 
