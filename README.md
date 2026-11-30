@@ -4,6 +4,14 @@ ASO optimizes the startup process of Football Manager 27: startup videos, resour
 
 **[Download the latest release](https://github.com/allcyber815/ASO-FM27/releases/latest)**
 
+## Startup performance
+
+![FM27 startup comparison — ASO 0.2.3, SkipIntro 1.1.1 and no startup mod](assets/ASO-FM27-startup-comparison-EN.png)
+
+In this measured run, ASO reached a ready main menu in **10.49 seconds**, compared with 20.34 seconds using SkipIntro 1.1.1 and 63.67 seconds without a startup mod. That is 83.5% less startup time than without a startup mod and 48.5% less than SkipIntro.
+
+Test environment: Steam PC, AMD Ryzen 5 5600, 32 GB RAM, approximately 25 GB of custom graphics (face packs, logos and 2D kits), with BepInEx and other mods unchanged. One measured launch per configuration (n=1); OS cache was not cleared. Timing ends when the main menu is active and visible and the recent-save tile is enabled. Results vary with system and installation.
+
 ## Installation
 
 1. Exit Football Manager 27.
@@ -47,6 +55,15 @@ In `BepInEx/config/fm27.aso.cfg`, under `[ModSettings]`:
 Starting with ASO 0.2.3 / Updater 1.1.0, updates no longer create the `ASOUpdates` directory, retain previous-version DLLs, or support automatic rollback. Update status is written to the normal BepInEx log. Signed pending updates are staged beside ASO.dll and removed after successful installation. When upgrading from an older updater, verified old updater-owned files are cleaned on the following launch; unknown files and unresolved old transactions are retained. Windows may temporarily retain a mapped updater image and transaction record during self-replacement; these are removed after the new updater loads. For manual installation, extract both DLLs from the ZIP. No in-game update settings UI is included.
 
 ## 한국어 안내
+
+### 시작 속도 비교
+
+![FM27 시작 속도 비교 — ASO 0.2.3, SkipIntro 1.1.1, 스타트업 모드 미설치](assets/ASO-FM27-startup-comparison-KO.png)
+
+이번 실측에서 ASO는 **10.49초** 만에 메인 메뉴를 이용할 수 있었으며, SkipIntro 1.1.1은 20.34초, 스타트업 모드 미설치는 63.67초가 걸렸습니다. 미설치 대비 83.5%, SkipIntro 대비 48.5%의 시작 시간 단축입니다.
+
+측정 환경: Steam PC, AMD Ryzen 5 5600, RAM 32GB, 약 25GB의 페이스팩·로고·2D 유니폼 그래픽팩 설치 상태. BepInEx 및 기타 모드는 동일하게 유지했습니다. 조건별 1회 실측(n=1), OS 캐시 미초기화, 메인 메뉴 표시 및 최근 저장 불러오기 버튼 활성화 기준이며, 실제 소요 시간은 시스템과 설치 환경에 따라 달라질 수 있습니다.
+
 
 ASO는 FM27 실행부터 메인 메뉴 진입 및 초기화 완료까지의 과정을 최적화하는 모드입니다. 게임을 종료한 뒤 호환되는 BepInEx 6 IL2CPP를 설치하고, 릴리스 ZIP을 실제 게임 설치 폴더에 압축 해제하세요. 모든 검증된 시작 최적화 기능은 기본 활성화되며, 신규 설치 시 별도 설정이 필요하지 않습니다. 비필수 프로파일링 및 진단·측정은 실행하지 않고 필수 호환성 검증과 복구 기능만 유지합니다. v0.2.2부터 신규 설치 시 광과민성 경고를 기본 스킵합니다. 경고를 다시 표시하려면 `[Intro]`의 `SkipPhotosensitivityWarning = false`로 변경하세요. 기존 사용자의 설정은 유지됩니다. 광과민성이 있는 사용자는 원래 경고를 유지하는 것을 권장합니다.
 
