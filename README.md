@@ -8,7 +8,7 @@ ASO optimizes the startup process of Football Manager 27: startup videos, resour
 
 ![FM27 startup comparison — ASO 0.2.3, SkipIntro 1.1.1 and no startup mod](assets/ASO-FM27-startup-comparison-EN.png)
 
-In this measured run, ASO reached a ready main menu in **10.49 seconds**, compared with 20.34 seconds using SkipIntro 1.1.1 and 63.67 seconds without a startup mod. That is 83.5% less startup time than without a startup mod and 48.5% less than SkipIntro.
+In this historical ASO 0.2.3 Steam measurement, ASO reached a visible, active main menu in **10.49 seconds**, compared with 20.34 seconds using SkipIntro 1.1.1 and 63.67 seconds without a startup mod. That is 83.5% less startup time than without a startup mod and 48.5% less than SkipIntro.
 
 Test environment: Steam PC, AMD Ryzen 5 5600, 32 GB RAM, approximately 25 GB of custom graphics (face packs, logos and 2D kits), with BepInEx and other mods unchanged. One measured launch per configuration (n=1); OS cache was not cleared. Timing ends when the main menu is active and visible and the recent-save tile is enabled. Results vary with system and installation.
 
@@ -16,7 +16,7 @@ Test environment: Steam PC, AMD Ryzen 5 5600, 32 GB RAM, approximately 25 GB of 
 
 ASO opens the main menu earlier by prioritizing essential UI assets and deferring the remaining UI loading. As a result, the menu may initially look incomplete: the 3D manager character may be absent, and UI elements may temporarily have incorrect sizes, scaling or colors. As deferred loading finishes, the manager character appears and the menu returns to its normal layout and appearance.
 
-**The benchmark measures time to an available main menu, not time to a fully rendered menu or completion of all startup loading.** The temporary visual inconsistency is a trade-off of the optimization. If you prefer to see the final appearance before interacting with the menu, wait for the deferred loading to finish.
+**The historical benchmark measures the visible/active menu and enabled recent-save tile, not a separately verified accepted input, fully rendered menu or completion of all startup loading.** The temporary visual inconsistency is a trade-off of the optimization. If you prefer to see the final appearance before interacting with the menu, wait for the deferred loading to finish.
 
 ## Installation
 
@@ -25,7 +25,7 @@ ASO opens the main menu earlier by prioritizing essential UI assets and deferrin
 3. Download the release ZIP and extract it into the actual game directory.
 4. Start FM normally once to generate `BepInEx/config/fm27.aso.cfg`. Read `INSTALL.txt` in the ZIP.
 
-Windows x64 is required. The initial release was tested in the Steam version of FM27. Compatibility is determined by the actual required native, loader and interop contracts, not simply by store or build identity. Other game builds and Game Pass have not been independently tested in-game. Unsupported optimizations retain the original game behavior where their admission checks fail.
+Windows x64 is required. ASO 0.3.4 adds PC Game Pass support alongside Steam. The preceding signed 0.3.4 build completed native startup on both stores (FM27 27.1.1.2511875, BepInEx 6 IL2CPP be.793, visual preview disabled). The final production cleanup passed offline checks on both installations; it has not yet been independently relaunched. Game Pass startup has improved but is not yet at full Steam performance parity. For PC Game Pass, install into the actual game folder (normally XboxGames/Football Manager 27/Content), launch normally through Xbox and generate the local interop cache. Do not copy Steam-generated interop files. Unsupported optimizations retain the original game behavior where their admission checks fail.
 
 ## Configuration
 
@@ -37,16 +37,18 @@ SkipStartupVideos = true
 SkipPhotosensitivityWarning = true
 
 [Optimization]
-BundleCrcMode = Fast
+BundleCrcMode = Skip
 Mode = Fast
 NativeBundleCache = 128MiB
 
 [Trials]
 EarlyMenuMode = PipelineControl
 TreeSplit = true
+MenuScenePriority = true
+EarlyMenuReveal = false
 ```
 
-Starting with v0.2.2, the startup photosensitivity warning is skipped by default on new installations. Set `SkipPhotosensitivityWarning = false` under `[Intro]` to restore the game's safety warning. Existing saved preferences are preserved. Photosensitive players should keep the original warning enabled. Essential split-loading controls activate automatically, and optional profiling, timing measurements, diagnostic tracing, graph dumps, hashes and statistics are not performed by the public build. Native compatibility, integrity, readiness and recovery checks remain enabled. Incompatible optimizations retain the original game route where their admission checks fail.
+Starting with v0.2.2, the startup photosensitivity warning is skipped by default on new installations. Set `SkipPhotosensitivityWarning = false` under `[Intro]` to restore the game's safety warning. Existing saved preferences are preserved. Photosensitive players should keep the original warning enabled. Essential split-loading controls activate automatically, and optional profiling, timing measurements, diagnostic tracing, graph dumps, hashes and statistics are not performed by the public build. Native compatibility, integrity, readiness and recovery checks remain enabled. EarlyMenuReveal is an optional visual preview, disabled by default; it does not make menu input available earlier. MenuScenePriority retains normal native readiness and has a bounded fallback. Incompatible optimizations retain the original game route where their admission checks fail.
 
 ## Automatic updates
 
@@ -66,7 +68,7 @@ Starting with ASO 0.2.3 / Updater 1.1.0, updates no longer create the `ASOUpdate
 
 ![FM27 시작 속도 비교 — ASO 0.2.3, SkipIntro 1.1.1, 스타트업 모드 미설치](assets/ASO-FM27-startup-comparison-KO.png)
 
-이번 실측에서 ASO는 **10.49초** 만에 메인 메뉴를 이용할 수 있었으며, SkipIntro 1.1.1은 20.34초, 스타트업 모드 미설치는 63.67초가 걸렸습니다. 미설치 대비 83.5%, SkipIntro 대비 48.5%의 시작 시간 단축입니다.
+과거 ASO 0.2.3 스팀 실측에서 ASO는 **10.49초** 만에 메인 메뉴를 이용할 수 있었으며, SkipIntro 1.1.1은 20.34초, 스타트업 모드 미설치는 63.67초가 걸렸습니다. 미설치 대비 83.5%, SkipIntro 대비 48.5%의 시작 시간 단축입니다.
 
 측정 환경: Steam PC, AMD Ryzen 5 5600, RAM 32GB, 약 25GB의 페이스팩·로고·2D 유니폼 그래픽팩 설치 상태. BepInEx 및 기타 모드는 동일하게 유지했습니다. 조건별 1회 실측(n=1), OS 캐시 미초기화, 메인 메뉴 표시 및 최근 저장 불러오기 버튼 활성화 기준이며, 실제 소요 시간은 시스템과 설치 환경에 따라 달라질 수 있습니다.
 
@@ -74,13 +76,13 @@ Starting with ASO 0.2.3 / Updater 1.1.0, updates no longer create the `ASOUpdate
 
 ASO는 필수 UI 자산을 우선 로딩하고 나머지 UI 로딩을 뒤로 미뤄 메인 메뉴에 더 빨리 진입할 수 있도록 합니다. 이 때문에 메인 메뉴가 처음 나타났을 때 3D 감독 캐릭터가 표시되지 않거나 UI 요소의 크기, 배율 및 색상이 일시적으로 정상과 다르게 표시될 수 있습니다. 미뤄진 로딩이 완료되면 감독 캐릭터가 나타나고 UI의 크기와 색상, 배치가 정상 상태로 돌아옵니다.
 
-**위 비교 그래픽은 메인 메뉴를 이용할 수 있게 되는 시점까지의 측정값이며, 모든 화면 요소의 표시 및 시작 로딩이 완료되는 시점까지의 측정값은 아닙니다.** 이러한 일시적인 시각적 불일치는 시작 속도를 높이는 과정에서 발생하는 단점입니다. 완성된 화면에서 메뉴를 사용하고 싶다면 나머지 로딩이 완료될 때까지 기다리면 됩니다.
+**위 과거 비교 그래픽은 메인 메뉴의 표시·활성화 및 최근 저장 타일 활성화 기준이며, 실제 입력 수락이나 전체 로딩 완료를 별도로 검증한 수치는 아닙니다.** 이러한 일시적인 시각적 불일치는 시작 속도를 높이는 과정에서 발생하는 단점입니다. 완성된 화면에서 메뉴를 사용하고 싶다면 나머지 로딩이 완료될 때까지 기다리면 됩니다.
 
 ASO는 FM27 실행부터 메인 메뉴 진입 및 초기화 완료까지의 과정을 최적화하는 모드입니다. 게임을 종료한 뒤 호환되는 BepInEx 6 IL2CPP를 설치하고, 릴리스 ZIP을 실제 게임 설치 폴더에 압축 해제하세요. 모든 검증된 시작 최적화 기능은 기본 활성화되며, 신규 설치 시 별도 설정이 필요하지 않습니다. 비필수 프로파일링 및 진단·측정은 실행하지 않고 필수 호환성 검증과 복구 기능만 유지합니다. v0.2.2부터 신규 설치 시 광과민성 경고를 기본 스킵합니다. 경고를 다시 표시하려면 `[Intro]`의 `SkipPhotosensitivityWarning = false`로 변경하세요. 기존 사용자의 설정은 유지됩니다. 광과민성이 있는 사용자는 원래 경고를 유지하는 것을 권장합니다.
 
 자동 업데이트는 시작을 지연시키지 않도록 실행 20초 후 백그라운드에서 확인하며, 다운로드한 서명된 업데이트는 이후 실행 시 검증을 거쳐 설치됩니다. 자동 설치(Automatic), 확인만(Notify), 비활성화(Off)를 지원합니다. v0.2.3부터 ASOUpdates 폴더 및 이전 버전 백업을 생성하지 않으며 롤백 기능을 제거했습니다. 업데이트 상태는 일반 BepInEx 로그에 기록됩니다. 구형 업데이터에서 자동 업데이트한 경우 새 업데이터가 실행되는 다음 게임 시작 시 확인된 기존 업데이터 파일과 임시 교체 파일을 정리합니다. 알 수 없는 파일이나 미해결 트랜잭션은 보존합니다. 수동 설치 시 ZIP에 포함된 두 DLL을 모두 설치하세요.
 
-Windows x64 Steam 환경에서 검증했으며, Game Pass 및 다른 게임/로더 빌드에서의 실게임 검증은 아직 이루어지지 않았습니다.
+0.3.4부터 Windows x64 스팀과 PC Game Pass를 지원합니다. 정리 전 서명된 0.3.4 빌드에서 두 플랫폼의 네이티브 초기화 완료 및 복구 마커 정리를 확인했습니다(FM27 27.1.1.2511875, BepInEx 6 IL2CPP be.793, 미리보기 비활성화). 최종 정리본은 양쪽 설치 환경에서 자동 검사를 통과했으며 별도 실게임 재실행은 아직 하지 못했습니다. Game Pass 시작 속도는 개선됐지만 스팀과 완전히 동일한 성능은 아닙니다. PC Game Pass는 일반적으로 XboxGames/Football Manager 27/Content에 설치하고 Xbox를 통해 정상 실행하세요. 스팀에서 생성한 interop은 복사하지 마세요. MenuScenePriority는 기본 활성화되며, 실제 조작을 앞당기지 않는 시각적 미리보기 EarlyMenuReveal은 기본 비활성화됩니다.
 
 [All releases](https://github.com/allcyber815/ASO-FM27/releases) · [Signed update manifest](https://github.com/allcyber815/ASO-FM27/releases/latest/download/update.json)
 
