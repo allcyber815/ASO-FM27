@@ -1,6 +1,6 @@
 # Advanced Startup Optimization (ASO) — FM27
 
-ASO optimizes the startup process of Football Manager 27: startup videos, resource initialization, archive CRC processing, mapping, native bundle caching and visual-tree loading. This repository provides **binary releases and documentation only**. No source code, game files or signing credentials are distributed here.
+ASO optimizes the startup process of Football Manager 27: startup videos, resource initialization, archive CRC processing, mapping, local graphics-index caching, native bundle caching and visual-tree loading. This repository provides **binary releases and documentation only**. No source code, game files or signing credentials are distributed here.
 
 **[Download the latest release](https://github.com/allcyber815/ASO-FM27/releases/latest)**
 
@@ -25,7 +25,9 @@ ASO opens the main menu earlier by prioritizing essential UI assets and deferrin
 3. Download the release ZIP and extract it into the actual game directory.
 4. Start FM normally once to generate `BepInEx/config/fm27.aso.cfg`. Read `INSTALL.txt` in the ZIP.
 
-Windows x64 is required. ASO 0.3.4 adds PC Game Pass support alongside Steam. The preceding signed 0.3.4 build completed native startup on both stores (FM27 27.1.1.2511875, BepInEx 6 IL2CPP be.793, visual preview disabled). The final production cleanup passed offline checks on both installations; it has not yet been independently relaunched. Game Pass startup has improved but is not yet at full Steam performance parity. For PC Game Pass, install into the actual game folder (normally XboxGames/Football Manager 27/Content), launch normally through Xbox and generate the local interop cache. Do not copy Steam-generated interop files. Unsupported optimizations retain the original game behavior where their admission checks fail.
+Windows x64 is required. ASO supports Steam and PC Game Pass. The final signed 0.3.6 build completed startup and graphics-index cache reuse on both installations. For PC Game Pass, install into the actual game folder (normally XboxGames/Football Manager 27/Content), launch normally through Xbox and generate the local interop cache. Do not copy Steam-generated interop files. Unsupported optimizations retain the original game behavior where their admission checks fail.
+
+Starting with 0.3.6, ASO caches the local graphics index after a successful native load and validates the graphics file tree and mapping contents before reuse. The first launch or a relevant graphics change may require rebuilding the cache. The cache does not modify saves or graphics files. If the installation cache path is unsuitable, ASO can use a verified user-local cache. Set [Optimization] Mode = Off to disable mapping acceleration and index reuse.
 
 ## Configuration
 
@@ -48,7 +50,7 @@ MenuScenePriority = true
 EarlyMenuReveal = false
 ```
 
-Starting with v0.2.2, the startup photosensitivity warning is skipped by default on new installations. Set `SkipPhotosensitivityWarning = false` under `[Intro]` to restore the game's safety warning. Existing saved preferences are preserved. Photosensitive players should keep the original warning enabled. Essential split-loading controls activate automatically, and optional profiling, timing measurements, diagnostic tracing, graph dumps, hashes and statistics are not performed by the public build. Native compatibility, integrity, readiness and recovery checks remain enabled. EarlyMenuReveal is an optional visual preview, disabled by default; it does not make menu input available earlier. MenuScenePriority retains normal native readiness and has a bounded fallback. Incompatible optimizations retain the original game route where their admission checks fail.
+Starting with v0.2.2, the startup photosensitivity warning is skipped by default on new installations. Set `SkipPhotosensitivityWarning = false` under `[Intro]` to restore the game's safety warning. Existing saved preferences are preserved. Photosensitive players should keep the original warning enabled. Essential split-loading controls activate automatically, and optional profiling, detailed timing measurements, diagnostic tracing and graph dumps are not performed by the public build. Native compatibility, integrity, readiness and recovery checks remain enabled. EarlyMenuReveal is an optional visual preview, disabled by default; it does not make menu input available earlier. MenuScenePriority retains normal native readiness and has a bounded fallback. Incompatible optimizations retain the original game route where their admission checks fail.
 
 ## Automatic updates
 
@@ -82,7 +84,9 @@ ASO는 FM27 실행부터 메인 메뉴 진입 및 초기화 완료까지의 과�
 
 자동 업데이트는 시작을 지연시키지 않도록 실행 20초 후 백그라운드에서 확인하며, 다운로드한 서명된 업데이트는 이후 실행 시 검증을 거쳐 설치됩니다. 자동 설치(Automatic), 확인만(Notify), 비활성화(Off)를 지원합니다. v0.2.3부터 ASOUpdates 폴더 및 이전 버전 백업을 생성하지 않으며 롤백 기능을 제거했습니다. 업데이트 상태는 일반 BepInEx 로그에 기록됩니다. 구형 업데이터에서 자동 업데이트한 경우 새 업데이터가 실행되는 다음 게임 시작 시 확인된 기존 업데이터 파일과 임시 교체 파일을 정리합니다. 알 수 없는 파일이나 미해결 트랜잭션은 보존합니다. 수동 설치 시 ZIP에 포함된 두 DLL을 모두 설치하세요.
 
-0.3.4부터 Windows x64 스팀과 PC Game Pass를 지원합니다. 정리 전 서명된 0.3.4 빌드에서 두 플랫폼의 네이티브 초기화 완료 및 복구 마커 정리를 확인했습니다(FM27 27.1.1.2511875, BepInEx 6 IL2CPP be.793, 미리보기 비활성화). 최종 정리본은 양쪽 설치 환경에서 자동 검사를 통과했으며 별도 실게임 재실행은 아직 하지 못했습니다. Game Pass 시작 속도는 개선됐지만 스팀과 완전히 동일한 성능은 아닙니다. PC Game Pass는 일반적으로 XboxGames/Football Manager 27/Content에 설치하고 Xbox를 통해 정상 실행하세요. 스팀에서 생성한 interop은 복사하지 마세요. MenuScenePriority는 기본 활성화되며, 실제 조작을 앞당기지 않는 시각적 미리보기 EarlyMenuReveal은 기본 비활성화됩니다.
+Windows x64의 Steam 및 PC Game Pass를 지원합니다. 정식 0.3.6 빌드에서 양쪽 플랫폼의 시작 로딩과 그래픽 인덱스 캐시 복원을 확인했습니다. PC Game Pass는 일반적으로 XboxGames/Football Manager 27/Content에 설치하고 Xbox에서 정상 실행하세요. Steam의 생성된 interop 파일을 복사하지 마세요. 호환성 검사에 실패한 최적화는 기존 게임 동작을 유지합니다. MenuScenePriority는 기본 활성화되며 EarlyMenuReveal은 기본 비활성화됩니다.
+
+0.3.6부터 로컬 그래픽 인덱스를 캐시하고 그래픽 파일 트리와 매핑 내용을 검사한 뒤 재사용합니다. 첫 실행이나 관련 그래픽 파일 변경 시 캐시를 재생성할 수 있습니다. 세이브나 그래픽 파일은 수정하지 않습니다. 설치 경로에 캐시를 둘 수 없으면 검증된 사용자 로컬 캐시를 사용합니다. [Optimization] Mode = Off로 매핑 가속과 인덱스 재사용을 비활성화할 수 있습니다.
 
 [All releases](https://github.com/allcyber815/ASO-FM27/releases) · [Signed update manifest](https://github.com/allcyber815/ASO-FM27/releases/latest/download/update.json)
 
