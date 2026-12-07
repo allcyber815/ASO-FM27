@@ -25,9 +25,9 @@ ASO opens the main menu earlier by prioritizing essential UI assets and deferrin
 3. Download the release ZIP and extract it into the actual game directory.
 4. Start FM normally once to generate `BepInEx/config/fm27.aso.cfg`. Read `INSTALL.txt` in the ZIP.
 
-Windows x64 is required. ASO supports Steam and PC Game Pass. The final signed 0.3.6 build completed startup and graphics-index cache reuse on both installations. For PC Game Pass, install into the actual game folder (normally XboxGames/Football Manager 27/Content), launch normally through Xbox and generate the local interop cache. Do not copy Steam-generated interop files. Unsupported optimizations retain the original game behavior where their admission checks fail.
+Windows x64 is required. ASO supports Steam and PC Game Pass. The final signed 0.3.8 build completed startup and graphics-index cache reuse on both installations. For PC Game Pass, install into the actual game folder (normally XboxGames/Football Manager 27/Content), launch normally through Xbox and generate the local interop cache. Do not copy Steam-generated interop files. Unsupported optimizations retain the original game behavior where their admission checks fail.
 
-Starting with 0.3.6, ASO caches the local graphics index after a successful native load and validates the graphics file tree and mapping contents before reuse. The first launch or a relevant graphics change may require rebuilding the cache. The cache does not modify saves or graphics files. If the installation cache path is unsuitable, ASO can use a verified user-local cache. Set [Optimization] Mode = Off to disable mapping acceleration and index reuse.
+Starting with 0.3.6, ASO caches the local graphics index after a successful native load and validates the graphics file tree and mapping contents before reuse. Starting with 0.3.8, this uses one complete scan instead of two; valid caches with multiple identifiers per source file can also be reused. Avoid editing graphics packs during startup. The first launch or a relevant graphics change may require rebuilding the cache. The cache does not modify saves or graphics files. If the installation cache path is unsuitable, ASO can use a verified user-local cache. Set [Optimization] Mode = Off to disable mapping acceleration and index reuse.
 
 ## Configuration
 
@@ -84,9 +84,9 @@ ASO는 FM27 실행부터 메인 메뉴 진입 및 초기화 완료까지의 과�
 
 자동 업데이트는 시작을 지연시키지 않도록 실행 20초 후 백그라운드에서 확인하며, 다운로드한 서명된 업데이트는 이후 실행 시 검증을 거쳐 설치됩니다. 자동 설치(Automatic), 확인만(Notify), 비활성화(Off)를 지원합니다. v0.2.3부터 ASOUpdates 폴더 및 이전 버전 백업을 생성하지 않으며 롤백 기능을 제거했습니다. 업데이트 상태는 일반 BepInEx 로그에 기록됩니다. 구형 업데이터에서 자동 업데이트한 경우 새 업데이터가 실행되는 다음 게임 시작 시 확인된 기존 업데이터 파일과 임시 교체 파일을 정리합니다. 알 수 없는 파일이나 미해결 트랜잭션은 보존합니다. 수동 설치 시 ZIP에 포함된 두 DLL을 모두 설치하세요.
 
-Windows x64의 Steam 및 PC Game Pass를 지원합니다. 정식 0.3.6 빌드에서 양쪽 플랫폼의 시작 로딩과 그래픽 인덱스 캐시 복원을 확인했습니다. PC Game Pass는 일반적으로 XboxGames/Football Manager 27/Content에 설치하고 Xbox에서 정상 실행하세요. Steam의 생성된 interop 파일을 복사하지 마세요. 호환성 검사에 실패한 최적화는 기존 게임 동작을 유지합니다. MenuScenePriority는 기본 활성화되며 EarlyMenuReveal은 기본 비활성화됩니다.
+Windows x64의 Steam 및 PC Game Pass를 지원합니다. 정식 0.3.8 빌드에서 양쪽 플랫폼의 시작 로딩과 그래픽 인덱스 캐시 복원을 확인했습니다. PC Game Pass는 일반적으로 XboxGames/Football Manager 27/Content에 설치하고 Xbox에서 정상 실행하세요. Steam의 생성된 interop 파일을 복사하지 마세요. 호환성 검사에 실패한 최적화는 기존 게임 동작을 유지합니다. MenuScenePriority는 기본 활성화되며 EarlyMenuReveal은 기본 비활성화됩니다.
 
-0.3.6부터 로컬 그래픽 인덱스를 캐시하고 그래픽 파일 트리와 매핑 내용을 검사한 뒤 재사용합니다. 첫 실행이나 관련 그래픽 파일 변경 시 캐시를 재생성할 수 있습니다. 세이브나 그래픽 파일은 수정하지 않습니다. 설치 경로에 캐시를 둘 수 없으면 검증된 사용자 로컬 캐시를 사용합니다. [Optimization] Mode = Off로 매핑 가속과 인덱스 재사용을 비활성화할 수 있습니다.
+0.3.6부터 로컬 그래픽 인덱스를 캐시하고 그래픽 파일 트리와 매핑 내용을 검사한 뒤 재사용합니다. 0.3.8부터 전체 검사를 한 번만 수행하며, 하나의 파일이 여러 식별자에 연결되는 경우에도 정상적인 캐시를 재사용합니다. 게임 시작 중에는 그래픽팩을 수정하지 않는 것을 권장합니다. 첫 실행이나 관련 그래픽 파일 변경 시 캐시를 재생성할 수 있습니다. 세이브나 그래픽 파일은 수정하지 않습니다. 설치 경로에 캐시를 둘 수 없으면 검증된 사용자 로컬 캐시를 사용합니다. [Optimization] Mode = Off로 매핑 가속과 인덱스 재사용을 비활성화할 수 있습니다.
 
 [All releases](https://github.com/allcyber815/ASO-FM27/releases) · [Signed update manifest](https://github.com/allcyber815/ASO-FM27/releases/latest/download/update.json)
 
