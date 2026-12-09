@@ -14,19 +14,21 @@ ASO optimizes the startup process of Football Manager 27: startup videos, resour
 
 ## Startup performance
 
-![FM27 startup performance — ASO v0.3.9 Steam measurement and historical intro-skip comparison](assets/ASO-FM27-startup-comparison-EN.png)
+![FM27 startup speed comparison — no startup mod, intro-skip mod and ASO v0.3.9 (Steam)](assets/ASO-FM27-startup-comparison-EN.png)
 
-In the latest public **ASO v0.3.9** Steam test (8 December 2026), the recent-save action readiness proxy was **4.87 seconds** and all startup initialization completed at **6.36 seconds**. These are single-run diagnostic-observer timings, not elapsed time from pressing Play; actual click acceptance was not separately tested. In a separate PC Game Pass run, the readiness proxy was 9.57 seconds. Additional platform initialization can take longer.
+In the latest public **ASO v0.3.9** Steam test (8 December 2026), the main menu readiness proxy was **4.87 seconds**. The earlier Steam baseline measurements (30 November 2026) were **20.34 seconds** with one tested intro-skip mod and **63.67 seconds** without a startup mod.
 
-For historical context, the 30 November Steam comparison measured **10.49 seconds** with ASO v0.2.3, **20.34 seconds** with one tested intro-skip mod, and **63.67 seconds** without a startup mod. The historical runs used a different timing start and endpoint, so no direct percentage improvement against the latest result is claimed.
+PC Game Pass can take longer than Steam due to additional platform initialization.
 
-Historical test environment: Steam PC, AMD Ryzen 5 5600, 32 GB RAM, approximately 25 GB of custom graphics (face packs, logos and 2D kits), with BepInEx and other mods unchanged. One measured launch per configuration (n=1); OS cache was not cleared. Timing ends when the main menu is active and visible and the recent-save tile is enabled. Results vary with system and installation.
+One measured launch per configuration. The baseline timings started at game launch, while the v0.3.9 timing started at the diagnostic observer; the readiness endpoints also differ. The chart is an indicative comparison, not a controlled measurement of percentage speedup. Actual click acceptance was not separately verified. Results vary with system and installation.
+
+Historical baseline environment: Steam PC, AMD Ryzen 5 5600, 32 GB RAM, approximately 25 GB of custom graphics, with BepInEx and other mods unchanged. OS cache was not cleared.
 
 ### Known trade-off: temporarily incomplete menu visuals
 
 ASO opens the main menu earlier by prioritizing essential UI assets and deferring the remaining UI loading. As a result, the menu may initially look incomplete: the 3D manager character may be absent, and UI elements may temporarily have incorrect sizes, scaling or colors. As deferred loading finishes, the manager character appears and the menu returns to its normal layout and appearance.
 
-**The historical comparison in the graphic measures the visible/active menu and enabled recent-save tile, not a separately verified accepted input, fully rendered menu or completion of all startup loading.** The temporary visual inconsistency is a trade-off of the optimization. If you prefer to see the final appearance before interacting with the menu, wait for the deferred loading to finish.
+**The benchmark does not separately verify actual accepted input or a fully rendered menu.** The temporary visual inconsistency is a trade-off of the optimization. If you prefer to see the final appearance before interacting with the menu, wait for the deferred loading to finish.
 
 ### PC Game Pass startup timing
 
@@ -88,19 +90,21 @@ Starting with ASO 0.2.3 / Updater 1.1.0, updates no longer create the `ASOUpdate
 
 ### 시작 속도 비교
 
-![FM27 시작 속도 — ASO v0.3.9 스팀 실측 및 이전 인트로 스킵 모드 비교](assets/ASO-FM27-startup-comparison-KO.png)
+![FM27 시작 속도 비교 — 시작 최적화 모드 없음, 인트로 스킵 모드, ASO v0.3.9 (스팀)](assets/ASO-FM27-startup-comparison-KO.png)
 
-최신 공개 버전인 **ASO v0.3.9**의 2026년 12월 8일 스팀 실측에서는 최근 저장 불러오기 입력 준비 지표가 **4.87초**, 전체 초기화 완료가 **6.36초**였습니다. 진단 관측기 기준 1회 측정이며, 실행 버튼을 누른 시점부터의 경과 시간이나 실제 클릭 수락을 검증한 수치는 아닙니다. PC Game Pass판은 별도 실측에서 입력 준비 지표 9.57초로, 추가 플랫폼 초기화 과정 때문에 더 오래 걸릴 수 있습니다.
+최신 공개 버전인 **ASO v0.3.9**의 2026년 12월 8일 스팀 실측에서 메인 메뉴 사용 준비 지표는 **4.87초**였습니다. 이전 11월 30일 스팀 비교군 실측은 인트로 스킵 모드 1종 **20.34초**, 시작 최적화 모드 미설치 **63.67초**였습니다.
 
-참고로 11월 30일 스팀 비교 실측은 ASO v0.2.3 **10.49초**, 인트로 스킵 모드 1종 **20.34초**, 시작 최적화 모드 미설치 **63.67초**였습니다. 최신 수치와 과거 비교는 측정 시작점 및 종료 기준이 달라 직접 단축률을 산출하지 않았습니다.
+PC Game Pass판은 추가 플랫폼 초기화 과정 때문에 스팀판보다 더 오래 걸릴 수 있습니다.
 
-과거 측정 환경: Steam PC, AMD Ryzen 5 5600, RAM 32GB, 약 25GB의 페이스팩·로고·2D 유니폼 그래픽팩 설치 상태. BepInEx 및 기타 모드는 동일하게 유지했습니다. 조건별 1회 실측(n=1), OS 캐시 미초기화, 메인 메뉴 표시 및 최근 저장 불러오기 버튼 활성화 기준이며, 실제 소요 시간은 시스템과 설치 환경에 따라 달라질 수 있습니다.
+각 조건 1회 실측입니다. 이전 비교군은 게임 실행부터, v0.3.9는 진단 관측기부터 측정했으며 종료 기준도 다릅니다. 따라서 참고용 비교이며 동일 조건에서 검증한 단축률은 아닙니다. 실제 클릭 수락은 별도 검증하지 않았으며 시스템과 설치 환경에 따라 결과가 달라질 수 있습니다.
+
+이전 비교군 측정 환경: Steam PC, AMD Ryzen 5 5600, RAM 32GB, 약 25GB의 커스텀 그래픽팩 설치, BepInEx 및 기타 모드 동일, OS 캐시 미초기화.
 
 ### 알려진 단점: 메인 메뉴의 일시적인 표시 불완전
 
 ASO는 필수 UI 자산을 우선 로딩하고 나머지 UI 로딩을 뒤로 미뤄 메인 메뉴에 더 빨리 진입할 수 있도록 합니다. 이 때문에 메인 메뉴가 처음 나타났을 때 3D 감독 캐릭터가 표시되지 않거나 UI 요소의 크기, 배율 및 색상이 일시적으로 정상과 다르게 표시될 수 있습니다. 미뤄진 로딩이 완료되면 감독 캐릭터가 나타나고 UI의 크기와 색상, 배치가 정상 상태로 돌아옵니다.
 
-**그래픽의 과거 비교 항목은 메인 메뉴의 표시·활성화 및 최근 저장 타일 활성화 기준이며, 실제 입력 수락이나 전체 로딩 완료를 별도로 검증한 수치는 아닙니다.** 이러한 일시적인 시각적 불일치는 시작 속도를 높이는 과정에서 발생하는 단점입니다. 완성된 화면에서 메뉴를 사용하고 싶다면 나머지 로딩이 완료될 때까지 기다리면 됩니다.
+**벤치마크는 실제 입력 수락이나 화면의 완전한 표시를 별도로 검증한 수치는 아닙니다.** 이러한 일시적인 시각적 불일치는 시작 속도를 높이는 과정에서 발생하는 단점입니다. 완성된 화면에서 메뉴를 사용하고 싶다면 나머지 로딩이 완료될 때까지 기다리면 됩니다.
 
 ### PC Game Pass 시작 시간 안내
 
