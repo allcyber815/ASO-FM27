@@ -16,13 +16,11 @@ ASO optimizes the startup process of Football Manager 27: startup videos, resour
 
 ![FM27 startup speed comparison — no startup mod, intro-skip mod and ASO v0.3.9 (Steam)](assets/ASO-FM27-startup-comparison-EN.png)
 
-In the latest public **ASO v0.3.9** Steam test (8 December 2026), the main menu readiness proxy was **4.87 seconds**. The earlier Steam baseline measurements (30 November 2026) were **20.34 seconds** with one tested intro-skip mod and **63.67 seconds** without a startup mod.
+In a matched Steam benchmark on 9 December 2026, ASO v0.3.9 reached the menu-readiness proxy in **12.63 seconds**, compared with **23.13 seconds** with one tested intro-skip mod and **65.97 seconds** without a startup mod. In these individual runs, startup time was **80.8% shorter** than without a startup mod and **45.4% shorter** than with the intro-skip mod.
 
 PC Game Pass can take longer than Steam due to additional platform initialization.
 
-One measured launch per configuration. The baseline timings started at game launch, while the v0.3.9 timing started at the diagnostic observer; the readiness endpoints also differ. The chart is an indicative comparison, not a controlled measurement of percentage speedup. Actual click acceptance was not separately verified. Results vary with system and installation.
-
-Historical baseline environment: Steam PC, AMD Ryzen 5 5600, 32 GB RAM, approximately 25 GB of custom graphics, with BepInEx and other mods unchanged. OS cache was not cleared.
+All three timings use the same observer and start at the Steam launch request, ending when the recent-save action first meets the native menu input-readiness checks (visible, enabled, hit-testable, and not input-blocked). Actual click acceptance was not separately verified. One measured run per configuration; OS cache was not cleared. Other gameplay mods and graphics were kept unchanged, and mod auto-updates were temporarily disabled. Steam PC: AMD Ryzen 5 5600, 32 GB RAM. Results vary by system and installation.
 
 ### Known trade-off: temporarily incomplete menu visuals
 
@@ -92,13 +90,11 @@ Starting with ASO 0.2.3 / Updater 1.1.0, updates no longer create the `ASOUpdate
 
 ![FM27 시작 속도 비교 — 시작 최적화 모드 없음, 인트로 스킵 모드, ASO v0.3.9 (스팀)](assets/ASO-FM27-startup-comparison-KO.png)
 
-최신 공개 버전인 **ASO v0.3.9**의 2026년 12월 8일 스팀 실측에서 메인 메뉴 사용 준비 지표는 **4.87초**였습니다. 이전 11월 30일 스팀 비교군 실측은 인트로 스킵 모드 1종 **20.34초**, 시작 최적화 모드 미설치 **63.67초**였습니다.
+2026년 12월 9일 동일한 기준으로 진행한 스팀 실측에서 ASO v0.3.9는 메인 메뉴 입력 준비 시점까지 **12.63초**, 인트로 스킵 모드 1종은 **23.13초**, 시작 최적화 모드 미설치 상태는 **65.97초**가 걸렸습니다. 이번 실측에서 미설치 대비 **80.8%**, 인트로 스킵 모드 대비 **45.4%**의 시작 시간 단축을 기록했습니다.
 
 PC Game Pass판은 추가 플랫폼 초기화 과정 때문에 스팀판보다 더 오래 걸릴 수 있습니다.
 
-각 조건 1회 실측입니다. 이전 비교군은 게임 실행부터, v0.3.9는 진단 관측기부터 측정했으며 종료 기준도 다릅니다. 따라서 참고용 비교이며 동일 조건에서 검증한 단축률은 아닙니다. 실제 클릭 수락은 별도 검증하지 않았으며 시스템과 설치 환경에 따라 결과가 달라질 수 있습니다.
-
-이전 비교군 측정 환경: Steam PC, AMD Ryzen 5 5600, RAM 32GB, 약 25GB의 커스텀 그래픽팩 설치, BepInEx 및 기타 모드 동일, OS 캐시 미초기화.
+세 조건 모두 동일한 관측기를 사용해 스팀 실행 요청부터 최근 저장 불러오기 버튼이 표시·활성화되고 입력 차단 없이 선택 가능한 최초 시점까지 측정했습니다. 실제 클릭 수락은 별도 검증하지 않았습니다. 각 조건 1회 실측이며, OS 캐시는 초기화하지 않았습니다. 다른 게임 모드 및 그래픽은 동일하게 유지하고 모드 자동 업데이트는 일시 중지했습니다. 측정 환경: Steam PC, AMD Ryzen 5 5600, RAM 32GB. 시스템과 설치 환경에 따라 결과가 달라질 수 있습니다.
 
 ### 알려진 단점: 메인 메뉴의 일시적인 표시 불완전
 
