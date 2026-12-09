@@ -20,7 +20,7 @@ In a matched Steam benchmark on 9 December 2026, the wait from the visible FM27 
 
 PC Game Pass can take longer than Steam due to additional platform initialization.
 
-The same diagnostic observers were used in all three conditions. Timing starts at the first detected visible FM27 game window (not the Steam launch request or BepInEx console) and ends when the recent-save action first meets native menu input-readiness checks. Actual click acceptance was not separately verified. ASO briefly lost readiness for about 0.085 s later in this run. One run per configuration; OS cache not cleared; same other gameplay mods and graphics; auto-updates temporarily disabled. Steam PC: AMD Ryzen 5 5600, 32 GB RAM. Results vary.
+The same diagnostic observers were used in all three conditions. Timing starts at the first detected visible FM27 game window (not the Steam launch request or BepInEx console) and ends when the recent-save action first meets native menu input-readiness checks. Actual click acceptance was not separately verified. ASO briefly lost readiness for about 0.085 s later in this run. One run per configuration; OS cache not cleared; same other gameplay mods and graphics; auto-updates temporarily disabled. Steam PC: AMD Ryzen 5 5600, 32 GB RAM, approximately 25 GB of installed custom graphics (face packs, logos and 2D kits). Results vary.
 
 **Additional loader timing (not added to the chart):**
 
@@ -104,7 +104,7 @@ Starting with ASO 0.2.3 / Updater 1.1.0, updates no longer create the `ASOUpdate
 
 PC Game Pass판은 추가 플랫폼 초기화 과정 때문에 스팀판보다 더 오래 걸릴 수 있습니다.
 
-세 조건 모두 동일한 관측기를 사용해 실제 FM27 게임 창이 처음 표시된 시점(스팀 실행 요청이나 BepInEx 콘솔 창 제외)부터 최근 저장 불러오기 버튼이 표시·활성화되고 입력 차단 없이 선택 가능한 최초 시점까지 측정했습니다. 실제 클릭 수락은 별도 검증하지 않았습니다. 이번 ASO 실행에서는 이후 약 0.085초 동안 입력 준비 상태가 일시적으로 해제됐다가 복구됐습니다. 각 조건 1회 실측, OS 캐시 미초기화, 기타 게임 모드 및 그래픽 동일, 자동 업데이트 일시 중지. 측정 환경: Steam PC, AMD Ryzen 5 5600, RAM 32GB. 환경에 따라 결과가 달라질 수 있습니다.
+세 조건 모두 동일한 관측기를 사용해 실제 FM27 게임 창이 처음 표시된 시점(스팀 실행 요청이나 BepInEx 콘솔 창 제외)부터 최근 저장 불러오기 버튼이 표시·활성화되고 입력 차단 없이 선택 가능한 최초 시점까지 측정했습니다. 실제 클릭 수락은 별도 검증하지 않았습니다. 이번 ASO 실행에서는 이후 약 0.085초 동안 입력 준비 상태가 일시적으로 해제됐다가 복구됐습니다. 각 조건 1회 실측, OS 캐시 미초기화, 기타 게임 모드 및 그래픽 동일, 자동 업데이트 일시 중지. 측정 환경: Steam PC, AMD Ryzen 5 5600, RAM 32GB, 약 25GB의 커스텀 그래픽팩 설치(페이스팩, 로고, 2D 킷). 환경에 따라 결과가 달라질 수 있습니다.
 
 **로더 구간 추가 실측(그래프에 별도로 합산하지 않음):**
 
