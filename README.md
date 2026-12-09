@@ -14,13 +14,23 @@ ASO optimizes the startup process of Football Manager 27: startup videos, resour
 
 ## Startup performance
 
-![FM27 startup speed comparison — no startup mod, intro-skip mod and ASO v0.3.9 (Steam)](assets/ASO-FM27-startup-comparison-EN.png)
+![FM27 window-to-menu speed comparison — no startup mod, intro-skip mod and ASO v0.3.9 (Steam)](assets/ASO-FM27-startup-comparison-EN.png)
 
-In a matched Steam benchmark on 9 December 2026, ASO v0.3.9 reached the menu-readiness proxy in **12.63 seconds**, compared with **23.13 seconds** with one tested intro-skip mod and **65.97 seconds** without a startup mod. In these individual runs, startup time was **80.8% shorter** than without a startup mod and **45.4% shorter** than with the intro-skip mod.
+In a matched Steam benchmark on 9 December 2026, the wait from the visible FM27 game window to the first menu input-readiness point was **9.11 seconds** with ASO v0.3.9, **20.39 seconds** with one tested intro-skip mod and **64.97 seconds** without a startup mod. In these individual runs, ASO reduced that wait by **86.0%** versus no startup mod and **55.3%** versus the intro-skip mod.
 
 PC Game Pass can take longer than Steam due to additional platform initialization.
 
-All three timings use the same observer and start at the Steam launch request, ending when the recent-save action first meets the native menu input-readiness checks (visible, enabled, hit-testable, and not input-blocked). Actual click acceptance was not separately verified. One measured run per configuration; OS cache was not cleared. Other gameplay mods and graphics were kept unchanged, and mod auto-updates were temporarily disabled. Steam PC: AMD Ryzen 5 5600, 32 GB RAM. Results vary by system and installation.
+The same diagnostic observers were used in all three conditions. Timing starts at the first detected visible FM27 game window (not the Steam launch request or BepInEx console) and ends when the recent-save action first meets native menu input-readiness checks. Actual click acceptance was not separately verified. ASO briefly lost readiness for about 0.085 s later in this run. One run per configuration; OS cache not cleared; same other gameplay mods and graphics; auto-updates temporarily disabled. Steam PC: AMD Ryzen 5 5600, 32 GB RAM. Results vary.
+
+**Additional loader timing (not added to the chart):**
+
+| Measured interval | No startup mod | Intro-skip mod | ASO v0.3.9 |
+| --- | ---: | ---: | ---: |
+| FM process creation → visible game window | 2.04 s | 1.86 s | 2.52 s |
+| BepInEx chainloader initialized → startup complete | 3.53 s | 3.85 s | 4.51 s |
+| Steam launch request → first menu input readiness | 67.86 s | 23.04 s | 12.17 s |
+
+The chainloader continues after the game window appears, so the loader and chart intervals overlap. These single-run results include variation in the shared startup path and do not establish fixed per-mod overhead.
 
 ### Known trade-off: temporarily incomplete menu visuals
 
@@ -88,13 +98,23 @@ Starting with ASO 0.2.3 / Updater 1.1.0, updates no longer create the `ASOUpdate
 
 ### 시작 속도 비교
 
-![FM27 시작 속도 비교 — 시작 최적화 모드 없음, 인트로 스킵 모드, ASO v0.3.9 (스팀)](assets/ASO-FM27-startup-comparison-KO.png)
+![FM27 게임 창 표시 후 시작 속도 비교 — 시작 최적화 모드 없음, 인트로 스킵 모드, ASO v0.3.9 (스팀)](assets/ASO-FM27-startup-comparison-KO.png)
 
-2026년 12월 9일 동일한 기준으로 진행한 스팀 실측에서 ASO v0.3.9는 메인 메뉴 입력 준비 시점까지 **12.63초**, 인트로 스킵 모드 1종은 **23.13초**, 시작 최적화 모드 미설치 상태는 **65.97초**가 걸렸습니다. 이번 실측에서 미설치 대비 **80.8%**, 인트로 스킵 모드 대비 **45.4%**의 시작 시간 단축을 기록했습니다.
+2026년 12월 9일 동일한 기준으로 진행한 스팀 실측에서 실제 FM27 게임 창이 표시된 뒤 메인 메뉴 최초 입력 준비까지 ASO v0.3.9는 **9.11초**, 인트로 스킵 모드 1종은 **20.39초**, 시작 최적화 모드 미설치 상태는 **64.97초**가 걸렸습니다. 이번 실측에서 미설치 대비 **86.0%**, 인트로 스킵 모드 대비 **55.3%**의 대기 시간 단축을 기록했습니다.
 
 PC Game Pass판은 추가 플랫폼 초기화 과정 때문에 스팀판보다 더 오래 걸릴 수 있습니다.
 
-세 조건 모두 동일한 관측기를 사용해 스팀 실행 요청부터 최근 저장 불러오기 버튼이 표시·활성화되고 입력 차단 없이 선택 가능한 최초 시점까지 측정했습니다. 실제 클릭 수락은 별도 검증하지 않았습니다. 각 조건 1회 실측이며, OS 캐시는 초기화하지 않았습니다. 다른 게임 모드 및 그래픽은 동일하게 유지하고 모드 자동 업데이트는 일시 중지했습니다. 측정 환경: Steam PC, AMD Ryzen 5 5600, RAM 32GB. 시스템과 설치 환경에 따라 결과가 달라질 수 있습니다.
+세 조건 모두 동일한 관측기를 사용해 실제 FM27 게임 창이 처음 표시된 시점(스팀 실행 요청이나 BepInEx 콘솔 창 제외)부터 최근 저장 불러오기 버튼이 표시·활성화되고 입력 차단 없이 선택 가능한 최초 시점까지 측정했습니다. 실제 클릭 수락은 별도 검증하지 않았습니다. 이번 ASO 실행에서는 이후 약 0.085초 동안 입력 준비 상태가 일시적으로 해제됐다가 복구됐습니다. 각 조건 1회 실측, OS 캐시 미초기화, 기타 게임 모드 및 그래픽 동일, 자동 업데이트 일시 중지. 측정 환경: Steam PC, AMD Ryzen 5 5600, RAM 32GB. 환경에 따라 결과가 달라질 수 있습니다.
+
+**로더 구간 추가 실측(그래프에 별도로 합산하지 않음):**
+
+| 측정 구간 | 시작 최적화 모드 없음 | 인트로 스킵 모드 | ASO v0.3.9 |
+| --- | ---: | ---: | ---: |
+| FM 프로세스 생성 → 실제 게임 창 표시 | 2.04초 | 1.86초 | 2.52초 |
+| BepInEx 체인로더 초기화 → 플러그인 로딩 완료 | 3.53초 | 3.85초 | 4.51초 |
+| 스팀 실행 요청 → 메뉴 최초 입력 준비 | 67.86초 | 23.04초 | 12.17초 |
+
+BepInEx 체인로더 로딩은 게임 창 표시 후에도 진행되므로 그래프 측정 구간과 일부 겹칩니다. 조건별 1회 실측이므로 각 모드의 고정적인 추가 비용을 의미하지는 않습니다.
 
 ### 알려진 단점: 메인 메뉴의 일시적인 표시 불완전
 
